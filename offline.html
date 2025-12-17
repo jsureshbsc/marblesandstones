@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Sri Krishna Stones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .offline-container {
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .offline-icon {
+            font-size: 80px;
+            color: #c19a6b;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+        }
+        
+        .features h3 {
+            color: #c19a6b;
+            margin-bottom: 15px;
+        }
+        
+        .features ul {
+            list-style: none;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .features li:before {
+            content: "✓";
+            color: #25D366;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .contact-info {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .contact-info a {
+            color: #c19a6b;
+            text-decoration: none;
+        }
+        
+        button {
+            background: #c19a6b;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background: #b08a5b;
+            transform: translateY(-2px);
+        }
+        
+        .language-switcher {
+            margin-top: 20px;
+        }
+        
+        .lang-btn {
+            background: #f0f0f0;
+            color: #333;
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .lang-btn.active {
+            background: #c19a6b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">📶</div>
+        <h1 id="offline-title">You're Offline</h1>
+        <p id="offline-message">Don't worry! You can still:</p>
+        
+        <div class="features">
+            <h3 id="available-features">Available Features:</h3>
+            <ul>
+                <li id="feature1">View product catalog</li>
+                <li id="feature2">See showroom gallery</li>
+                <li id="feature3">Read about us</li>
+                <li id="feature4">Access contact information</li>
+                <li id="feature5">Prepare enquiry for when you're back online</li>
+            </ul>
+        </div>
+        
+        <div class="contact-info">
+            <h3 id="emergency-contact">Emergency Contact:</h3>
+            <p id="call-us">Call us anytime:</p>
+            <p><a href="tel:+919876543210" id="phone-number">+91 98765 43210</a></p>
+        </div>
+        
+        <div class="language-switcher">
+            <button class="lang-btn active" onclick="switchLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="switchLanguage('ta')">தமிழ்</button>
+        </div>
+        
+        <button onclick="window.location.reload()" id="retry-btn">Retry Connection</button>
+        <button onclick="history.back()" id="go-back">Go Back</button>
+    </div>
+    
+    <script>
+        const translations = {
+            en: {
+                title: "You're Offline",
+                message: "Don't worry! You can still:",
+                features: "Available Features:",
+                feature1: "View product catalog",
+                feature2: "See showroom gallery",
+                feature3: "Read about us",
+                feature4: "Access contact information",
+                feature5: "Prepare enquiry for when you're back online",
+                emergency: "Emergency Contact:",
+                call: "Call us anytime:",
+                retry: "Retry Connection",
+                goBack: "Go Back"
+            },
+            ta: {
+                title: "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள்",
+                message: "கவலைப்படாதீர்கள்! நீங்கள் இன்னும் முடியும்:",
+                features: "கிடைக்கும் வசதிகள்:",
+                feature1: "தயாரிப்பு பட்டியலைப் பார்க்க",
+                feature2: "காட்சிக்கூட கேலரியைப் பார்க்க",
+                feature3: "எங்களைப் பற்றி படிக்க",
+                feature4: "தொடர்பு தகவலை அணுக",
+                feature5: "நீங்கள் ஆன்லைனில் வரும்போது விசாரணையைத் தயார் செய்ய",
+                emergency: "அவசர தொடர்பு:",
+                call: "எப்போது வேண்டுமானாலும் அழைக்கவும்:",
+                retry: "இணைப்பை மீண்டும் முயற்சிக்க",
+                goBack: "திரும்பிச் செல்"
+            }
+        };
+        
+        function switchLanguage(lang) {
+            document.getElementById('offline-title').textContent = translations[lang].title;
+            document.getElementById('offline-message').textContent = translations[lang].message;
+            document.getElementById('available-features').textContent = translations[lang].features;
+            document.getElementById('feature1').textContent = translations[lang].feature1;
+            document.getElementById('feature2').textContent = translations[lang].feature2;
+            document.getElementById('feature3').textContent = translations[lang].feature3;
+            document.getElementById('feature4').textContent = translations[lang].feature4;
+            document.getElementById('feature5').textContent = translations[lang].feature5;
+            document.getElementById('emergency-contact').textContent = translations[lang].emergency;
+            document.getElementById('call-us').textContent = translations[lang].call;
+            document.getElementById('retry-btn').textContent = translations[lang].retry;
+            document.getElementById('go-back').textContent = translations[lang].goBack;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ta' ? 'rtl' : 'ltr';
+        }
+        
+        // Check connection status
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+        
+        // Try to load cached pages
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.ready.then(registration => {
+                console.log('Service Worker ready for offline support');
+            });
+        }
+    </script>
+</body>
+</html>
